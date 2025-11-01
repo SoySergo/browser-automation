@@ -1,0 +1,77 @@
+"""
+FastAPI application entry point.
+"""
+
+from fastapi import FastAPI
+from contextlib import asynccontextmanager
+from app.api.routes import router
+from app.services.backend_client import backend_client
+from app.utils.logger import log
+from app.config import settings
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """
+    Application lifespan - startup and shutdown events.
+
+    Startup:
+    - Log configuration
+    - Initialize services
+
+    Shutdown:
+    - Close HTTP clients
+    - Cleanup resources
+    """
+    # Startup
+    log.info("=" * 60)
+    log.info("Starting Browser Automation Service")
+    log.info("=" * 60)
+    log.info(f"Max concurrent browsers: {settings.MAX_CONCURRENT_BROWSERS}")
+    log.info(f"Page load timeout: {settings.PAGE_LOAD_TIMEOUT}ms")
+    log.info(f"Max retries: {settings.MAX_RETRIES}")
+    log.info(f"Backend URL: {settings.BACKEND_BASE_URL}")
+    log.info(f"Idealista URL: {settings.IDEALISTA_BASE_URL}")
+    log.info(f"Headless mode: {settings.BROWSER_HEADLESS}")
+    log.info("=" * 60)
+
+    yield
+
+    # Shutdown
+    log.info("Shutting down Browser Automation Service")
+    await backend_client.close()
+
+
+# Create FastAPI application
+app = FastAPI(
+    title="Browser Automation Service",
+    description="Browser emulation service for creating user sessions using Camoufox",
+    version="0.1.0-MVP",
+    lifespan=lifespan
+)
+
+# Include API routes
+app.include_router(router, prefix="/api/v1", tags=["sessions"])
+
+
+@app.get("/")
+async def root():
+    """Root endpoint - service info"""
+    return {
+        "service": "Browser Automation Service",
+        "version": "0.1.0-MVP",
+        "status": "running",
+        "docs": "/docs"
+    }
+
+
+if __name__ == "__main__":
+    import uvicorn
+
+    uvicorn.run(
+        "app.main:app",
+        host=settings.HOST,
+        port=settings.PORT,
+        reload=True,  # MVP: hot reload for development
+        log_level=settings.LOG_LEVEL.lower()
+    )

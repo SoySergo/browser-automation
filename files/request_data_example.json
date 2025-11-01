@@ -1,0 +1,33 @@
+{
+  "url": "https://www.idealista.com/inmueble/12345678/",
+  "cookies": {
+    "userUUID": "abc123-def456-ghi789",
+    "contact": "xxxxxxxx",
+    "SESSION": "yyyyyyyy",
+    "utag_main": "zzzzzzzz",
+    "_gcl_au": "1.1.111111111.222222222",
+    "_ga": "GA1.2.333333333.444444444",
+    "_gid": "GA1.2.555555555.666666666"
+  },
+  "headers": {
+    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "es-ES,es;q=0.9,en-US;q=0.5,en;q=0.3",
+    "Accept-Encoding": "gzip, deflate, br, zstd",
+    "Referer": "https://www.idealista.com/venta-viviendas/barcelona-barcelona/",
+    "Connection": "keep-alive",
+    "Upgrade-Insecure-Requests": "1",
+    "Sec-Fetch-Dest": "document",
+    "Sec-Fetch-Mode": "navigate",
+    "Sec-Fetch-Site": "same-origin",
+    "Sec-Fetch-User": "?1",
+    "Priority": "u=0, i",
+    "Sec-GPC": "1"
+  },
+  "proxy": {
+    "type": "ips",
+    "ip": "212.118.61.38",
+    "port": 12323,
+    "user_name": "14a67729ce636"
+  }
+}

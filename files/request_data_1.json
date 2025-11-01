@@ -1,0 +1,52 @@
+{
+  "url": "https://www.idealista.com/pro/engel-volkers-barcelona/",
+  "cookies": {
+    "userUUID": "6faa1898-c706-416a-bef3-a3e359d912c6",
+    "SESSION": "f8923fa4d7e86fe0~bd12eea2-2a0d-40ba-ac8c-82fde92aa507",
+    "didomi_token": "eyJ1c2VyX2lkIjoiMTlhNDAyOGYtMzkyYS02MmYwLTgwOTktMGZkZjI1OWRlN2M1IiwiY3JlYXRlZCI6IjIwMjUtMTEtMDFUMTY6MDM6MzYuOTc4WiIsInVwZGF0ZWQiOiIyMDI1LTExLTAxVDE2OjAzOjM4Ljk4N1oiLCJ2ZW5kb3JzIjp7ImVuYWJsZWQiOlsiZ29vZ2xlIiwiYzptaWNyb3NvZnQtV25VR2tFaloiLCJjOmdvb2dsZWFuYS00VFhuSmlnUiIsImM6bGlua2VkaW4tbWFya2V0aW5nLXNvbHV0aW9ucyIsImM6bWl4cGFuZWwiLCJjOmFidGFzdHktTExrRUNDajgiLCJjOmhvdGphciIsImM6YmVhbWVyLUg3dHI3SGl4IiwiYzp0ZWFsaXVtY28tRFZEQ2Q4WlAiLCJjOnRpa3Rvay1LWkFVUUxaOSIsImM6aWRlYWxpc3RhLUx6dEJlcUUzIiwiYzppZGVhbGlzdGEtZmVSRWplMmMiLCJjOm1pY3Jvc29mdCJdfSwicHVycG9zZXMiOnsiZW5hYmxlZCI6WyJnZW9sb2NhdGlvbl9kYXRhIiwiZGV2aWNlX2NoYXJhY3RlcmlzdGljcyJdfSwidmVyc2lvbiI6MiwiYWMiOiJDaEdBRUFGa0ZDSUEuQUFBQSJ9",
+    "euconsent-v2": "CQaNQcAQaNQcAAHABBENCCFsAP_gAAAAAAAAHXwBwAIAAqABaAFsAUgC8wHXgAAAFJQAYAAguyUgAwABBdkhABgACC7I6ADAAEF2QkAGAAILsgAA.f_wAAAAAAAAA",
+    "cookieSearch-1": "%2Fventa-viviendas%2Fbarcelona-provincia%2F%3A1762013042050",
+    "lang": "es",
+    "contactbd12eea2-2a0d-40ba-ac8c-82fde92aa507": "\"{'maxNumberContactsAllow':10}\"",
+    "uppar": "false",
+    "PARAGLIDE_LOCALE": "es",
+    "utag_main__sn": "1",
+    "utag_main__ss": "0%3Bexp-session",
+    "utag_main_ses_id": "1762013018495%3Bexp-session",
+    "utag_main__pn": "4%3Bexp-session",
+    "utag_main__prevTsUrl": "https%3A%2F%2Fwww.idealista.com%2F%3Bexp-session",
+    "utag_main__prevTsReferrer": "%3Bexp-session",
+    "utag_main__prevTsSource": "Direct traffic%3Bexp-session",
+    "utag_main__prevTsCampaign": "organicTrafficByTm%3Bexp-session",
+    "utag_main__prevTsProvider": "%3Bexp-session",
+    "utag_main__prevTsNotificationId": "%3Bexp-session",
+    "utag_main__prevLevel2": "005-idealista/portal%3Bexp-session",
+    "utag_main__prevEventView": "005-idealista/portal > portal > results > resultList > viewResults%3Bexp-session",
+    "utag_main__se": "12%3Bexp-session",
+    "utag_main__st": "1762014867600%3Bexp-session",
+    "utag_main__prevEventLink": "",
+    "_last_search": "agency",
+    "_fbp": "fb.1.1762013019809.318854495558862615.Bg",
+    "datadome": "m2d605ftPcTwLkjqfirRoznsO82_~6O8HwDGOafDJIs5R_Y8n1J1t9soRj7rZnNoJdZ_Kcejwzq8obmIj5In0U5jZjUgtlMV290UgfQ6ln7SGpcFqYTtfBUeSGY0YFRh"
+  },
+  "headers": {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:135.0) Gecko/20100101 Firefox/135.0",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "es-ES,en-US;q=0.5,en;q=0.3",
+    "Accept-Encoding": "gzip, deflate, br, zstd",
+    "Referer": "https://www.idealista.com/pro/engel-volkers-barcelona/",
+    "Connection": "keep-alive",
+    "Upgrade-Insecure-Requests": "1",
+    "Sec-Fetch-Dest": "document",
+    "Sec-Fetch-Mode": "navigate",
+    "Sec-Fetch-Site": "same-origin",
+    "Sec-Fetch-User": "?1",
+    "Priority": "u=0, i"
+  },
+  "proxy": {
+    "type": "ips",
+    "ip": "212.118.61.38",
+    "port": 12323,
+    "user_name": "14a67729ce636"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "proxy": {
+    "type": "ips",
+    "ip": "212.118.61.38",
+    "port": 12323,
+    "user_name": "14a67729ce636",
+    "password": "625ecc10ef"
+  },
+  "headers": {
+    "Sec-GPC": "1"
+  },
+  "service_name": "idealista"
+}

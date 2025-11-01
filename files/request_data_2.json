@@ -1,0 +1,52 @@
+{
+  "url": "https://www.idealista.com/inmueble/108692642/",
+  "cookies": {
+    "userUUID": "2f3acb8d-0e96-4621-b2ae-d9fd1338ef07",
+    "SESSION": "4222acc64907fdff~eb843750-1c52-434a-8a1b-569319ae4b51",
+    "didomi_token": "eyJ1c2VyX2lkIjoiMTlhNDAyZTItNjFlNC02ZWJhLWJlMTAtZjhhY2Q5Nzc4MjIyIiwiY3JlYXRlZCI6IjIwMjUtMTEtMDFUMTY6MDk6MTcuNTk4WiIsInVwZGF0ZWQiOiIyMDI1LTExLTAxVDE2OjA5OjIwLjE4OFoiLCJ2ZW5kb3JzIjp7ImVuYWJsZWQiOlsiZ29vZ2xlIiwiYzptaWNyb3NvZnQtV25VR2tFaloiLCJjOmdvb2dsZWFuYS00VFhuSmlnUiIsImM6bGlua2VkaW4tbWFya2V0aW5nLXNvbHV0aW9ucyIsImM6bWl4cGFuZWwiLCJjOmFidGFzdHktTExrRUNDajgiLCJjOmhvdGphciIsImM6YmVhbWVyLUg3dHI3SGl4IiwiYzp0ZWFsaXVtY28tRFZEQ2Q4WlAiLCJjOnRpa3Rvay1LWkFVUUxaOSIsImM6aWRlYWxpc3RhLUx6dEJlcUUzIiwiYzppZGVhbGlzdGEtZmVSRWplMmMiLCJjOm1pY3Jvc29mdCJdfSwicHVycG9zZXMiOnsiZW5hYmxlZCI6WyJnZW9sb2NhdGlvbl9kYXRhIiwiZGV2aWNlX2NoYXJhY3RlcmlzdGljcyJdfSwidmVyc2lvbiI6MiwiYWMiOiJDaEdBRUFGa0ZDSUEuQUFBQSJ9",
+    "euconsent-v2": "CQaNQcAQaNQcAAHABBENCCFsAP_gAAAAAAAAHXwBwAIAAqABaAFsAUgC8wHXgAAAFJQAYAAguyUgAwABBdkhABgACC7I6ADAAEF2QkAGAAILsgAA.f_wAAAAAAAAA",
+    "_last_search": "officialZone",
+    "cookieSearch-1": "%2Fventa-viviendas%2Fbarcelona-provincia%2F%3A1762013384254",
+    "_fbp": "fb.1.1762013374568.762075340595829997.Bg",
+    "PARAGLIDE_LOCALE": "es",
+    "utag_main__sn": "1",
+    "utag_main__ss": "0%3Bexp-session",
+    "utag_main_ses_id": "1762013358964%3Bexp-session",
+    "utag_main__pn": "4%3Bexp-session",
+    "utag_main__prevTsUrl": "https%3A%2F%2Fwww.idealista.com%2F%3Bexp-session",
+    "utag_main__prevTsReferrer": "%3Bexp-session",
+    "utag_main__prevTsSource": "Direct traffic%3Bexp-session",
+    "utag_main__prevTsCampaign": "organicTrafficByTm%3Bexp-session",
+    "utag_main__prevTsProvider": "%3Bexp-session",
+    "utag_main__prevTsNotificationId": "%3Bexp-session",
+    "utag_main__prevLevel2": "005-idealista/portal%3Bexp-session",
+    "utag_main__se": "8%3Bexp-session",
+    "utag_main__st": "1762015214537%3Bexp-session",
+    "utag_main__prevEventLink": "",
+    "utag_main__prevEventView": "005-idealista/portal > portal > results > resultList > viewResults%3Bexp-session",
+    "contacteb843750-1c52-434a-8a1b-569319ae4b51": "\"{'maxNumberContactsAllow':10}\"",
+    "uppar": "false",
+    "lang": "es",
+    "datadome": "E5oPtPppye9sAlvzPPBa_msOMJR3_gdj_8crs78QIxVL6H2UgtRyPIa~V_u6H6UpICL3mNcM9yX0K~V7_3G1XTS1R5jPQBGb60i7pgECAwnIYXH0~YXKeAr3DhgmXTzo"
+  },
+  "headers": {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:135.0) Gecko/20100101 Firefox/135.0",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "es-ES,en-US;q=0.5,en;q=0.3",
+    "Accept-Encoding": "gzip, deflate, br, zstd",
+    "Referer": "https://www.idealista.com/inmueble/108692642/",
+    "Connection": "keep-alive",
+    "Upgrade-Insecure-Requests": "1",
+    "Sec-Fetch-Dest": "document",
+    "Sec-Fetch-Mode": "navigate",
+    "Sec-Fetch-Site": "same-origin",
+    "Sec-Fetch-User": "?1",
+    "Priority": "u=0, i"
+  },
+  "proxy": {
+    "type": "ips",
+    "ip": "212.118.61.38",
+    "port": 12323,
+    "user_name": "14a67729ce636"
+  }
+}

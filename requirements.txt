@@ -1,0 +1,19 @@
+# Web Framework
+fastapi==0.115.0
+uvicorn[standard]==0.31.0
+pydantic==2.9.2
+pydantic-settings==2.5.2
+
+# Browser Automation - Camoufox (includes Playwright as dependency)
+camoufox[geoip]==0.4.11
+
+# HTTP Client
+httpx==0.27.2
+
+# Utilities
+python-dotenv==1.0.1
+loguru==0.7.2
+
+# Development (optional for MVP)
+pytest==8.3.3
+pytest-asyncio==0.24.0

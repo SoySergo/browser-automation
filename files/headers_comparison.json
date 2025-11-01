@@ -1,0 +1,13 @@
+{
+  "session_1": {
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:135.0) Gecko/20100101 Firefox/135.0",
+    "accept_language": "es-ES,en-US;q=0.5,en;q=0.3",
+    "referer": "https://www.idealista.com/"
+  },
+  "session_2": {
+    "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:135.0) Gecko/20100101 Firefox/135.0",
+    "accept_language": "en-ES,en-US;q=0.5,en;q=0.3",
+    "referer": "https://www.idealista.com/"
+  },
+  "note": "Camoufox генерирует уникальные User-Agent для каждой сессии"
+}
