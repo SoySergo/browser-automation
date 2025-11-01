@@ -22,6 +22,10 @@ class Settings(BaseSettings):
     MAX_RETRIES: int = 3
     BROWSER_HEADLESS: bool = True  # Always headless (background mode)
     
+    # Queue Configuration
+    QUEUE_MAX_SIZE: int = 500  # Maximum tasks in queue
+    QUEUE_WORKERS: int = 4  # Number of worker coroutines (should match MAX_CONCURRENT_BROWSERS)
+    
     # Screenshot Configuration (Debug mode only)
     SCREENSHOTS_DIR: str = "files/debug/screenshots"
     
