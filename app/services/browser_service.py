@@ -4,6 +4,7 @@ Browser service wrapping Camoufox async API.
 
 from camoufox.async_api import AsyncCamoufox
 from typing import Dict, Optional
+from pathlib import Path
 from app.models.session import Proxy
 from app.config import settings
 from app.utils.logger import log
@@ -167,6 +168,25 @@ class BrowserService:
             Current URL
         """
         return self.page.url
+    
+    async def take_screenshot(self, filepath: Path, full_page: bool = True) -> bool:
+        """
+        Take a screenshot of the current page.
+        
+        Args:
+            filepath: Path where to save the screenshot
+            full_page: Whether to capture full page or just viewport
+            
+        Returns:
+            True if screenshot was taken successfully, False otherwise
+        """
+        try:
+            await self.page.screenshot(path=str(filepath), full_page=full_page)
+            log.debug(f"Screenshot saved to: {filepath}")
+            return True
+        except Exception as e:
+            log.warning(f"Failed to take screenshot: {e}")
+            return False
 
     async def close(self):
         """Close browser and cleanup resources"""

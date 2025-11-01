@@ -9,6 +9,9 @@
 - Поддержка прокси (IPS и Residential)
 - Retry логика с таймаутами
 - Debug логирование
+- **Debug режим с автоматическими скриншотами**
+- **Production режим с headless браузером**
+- **Настраиваемые задержки для имитации реального пользователя**
 
 ## Архитектура
 
@@ -62,15 +65,41 @@ cp .env.example .env
 
 ## Запуск
 
+### Production режим (по умолчанию)
 ```bash
-# Запуск сервиса
-python -m app.main
-
-# ИЛИ с uvicorn
-uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+# Headless браузер, без скриншотов, реалистичные задержки, минимальное логирование
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8030
 ```
 
-Сервис будет доступен на `http://localhost:8000`
+### Debug режим
+```bash
+# Headless браузер, скриншоты перед/после каждого действия, увеличенные задержки, подробное логирование
+DEBUG_MODE=True uvicorn app.main:app --reload --host 0.0.0.0 --port 8030
+```
+
+Или создайте `.env` файл:
+```bash
+DEBUG_MODE=True
+```
+
+Сервис будет доступен на `http://localhost:8030`
+
+### Скриншоты в Debug режиме
+
+При включенном `DEBUG_MODE=True` скриншоты автоматически сохраняются:
+```
+files/debug/screenshots/
+├── iteration_001/
+│   ├── 01_before_navigate_to_homepage.png
+│   ├── 01_after_navigate_to_homepage.png
+│   ├── 02_before_accept_cookies.png
+│   ├── 02_after_accept_cookies.png
+│   ├── 03_before_search_barcelona.png
+│   ├── 03_after_search_barcelona.png
+│   └── ...
+├── iteration_002/
+└── ...
+```
 
 ## API Endpoints
 
@@ -143,12 +172,33 @@ GET /api/v1/health
 
 | Параметр                  | По умолчанию          | Описание                       |
 | ------------------------- | --------------------- | ------------------------------ |
+| `DEBUG_MODE`              | False                 | Debug режим (скриншоты, подробное логирование) |
 | `MAX_CONCURRENT_BROWSERS` | 4                     | Лимит одновременных браузеров  |
 | `PAGE_LOAD_TIMEOUT`       | 30000                 | Таймаут загрузки страницы (мс) |
 | `MAX_RETRIES`             | 3                     | Количество попыток при ошибках |
-| `BROWSER_HEADLESS`        | false                 | Headless режим (true/false)    |
+| `BROWSER_HEADLESS`        | True                  | Headless режим (всегда headless) |
 | `BACKEND_BASE_URL`        | http://localhost:8010 | URL бекенд-сервиса             |
-| `LOG_LEVEL`               | DEBUG                 | Уровень логирования            |
+| `LOG_LEVEL`               | INFO                  | Уровень логирования (INFO в prod, DEBUG в debug) |
+
+### Настройка задержек
+
+**Production режим (реалистичные задержки пользователя):**
+- `DELAY_BETWEEN_ACTIONS`: 1.5s
+- `DELAY_AFTER_NAVIGATION`: 2.0s
+- `DELAY_AFTER_TYPING`: 1.0s
+- `DELAY_AFTER_CLICK`: 1.5s
+- `DELAY_ON_PROPERTY_LIST`: 3.0s
+- `DELAY_ON_PROPERTY_PAGE`: 5.0s
+
+**Debug режим (увеличенные задержки для наблюдения):**
+- `DEBUG_DELAY_BETWEEN_ACTIONS`: 5.0s
+- `DEBUG_DELAY_AFTER_NAVIGATION`: 5.0s
+- `DEBUG_DELAY_AFTER_TYPING`: 2.5s
+- `DEBUG_DELAY_AFTER_CLICK`: 4.0s
+- `DEBUG_DELAY_ON_PROPERTY_LIST`: 10.0s
+- `DEBUG_DELAY_ON_PROPERTY_PAGE`: 10.0s
+
+Все задержки можно переопределить в `.env` файле.
 
 ## Сценарий Idealista (согласно task.md)
 

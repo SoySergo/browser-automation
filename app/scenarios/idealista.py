@@ -14,12 +14,12 @@ Simulates user behavior to create a session for Idealista.
 9. Подождать 5 секунд
 10. Сохранить финальные хедеры/куки в сессию
 11. Отправить сессию
+
+REFACTORED: Uses clean architecture with timing and screenshots from base class.
 """
 
-import random
 import asyncio
 import json
-import os
 from pathlib import Path
 from typing import Dict, Optional
 from app.scenarios.base import BaseScenario
@@ -34,15 +34,13 @@ from app.config import settings
 from app.scenarios.idealista_selectors import (
     SEARCH_INPUT_SELECTOR,
     SHOW_ALL_LINK_SELECTOR,
-    FIRST_PROPERTY_LINK_SELECTOR,
+    FIRST_PROPERTY_HREF_PATTERN,
     FIRST_PROPERTY_TITLE_LINK,
     FIRST_PROPERTY_IMG_LINK,
-    FIRST_PROPERTY_HREF_PATTERN,
+    FIRST_PROPERTY_LINK_SELECTOR,
     PROPERTY_PAGE_INDICATOR,
     COOKIE_ACCEPT_BUTTON,
-    COOKIE_BANNER
 )
-
 
 
 class IdealistaScenario(BaseScenario):
@@ -51,6 +49,7 @@ class IdealistaScenario(BaseScenario):
     Handles captcha detection at each step.
     
     Headers are generated automatically by Camoufox for each session.
+    Follows clean architecture with timing and screenshot utilities from base class.
     """
 
     def __init__(self, proxy: Proxy, headers: Optional[Dict[str, str]] = None):
@@ -59,20 +58,18 @@ class IdealistaScenario(BaseScenario):
 
     async def execute(self) -> Session:
         """
-        Execute Idealista scenario согласно task.md.
+        Execute Idealista scenario according to task.md.
 
         Flow:
-        1. Открыть страницу https://www.idealista.com/
-        2. Принять cookies (если баннер есть)
-        3. Найти input #campoBus и ввести "Barcel"
-        4. Выбрать первое из выпадающего списка
-        5. Проверить капчу
-        6. Найти и нажать на кнопку #showAllLink
-        7. Дождаться загрузки списка объектов (10 секунд)
-        8. Найти и кликнуть на первый объект
-        9. Подождать 10 секунд
-        10. Сохранить финальные cookies и headers в файл
-        11. Отправить сессию в backend
+        1. Open homepage
+        2. Accept cookies (if banner exists)
+        3. Search for Barcelona
+        4. Click "Ver las X viviendas" button
+        5. Wait on property list page
+        6. Open first property
+        7. Wait on property page
+        8. Save cookies and headers
+        9. Send session to backend
 
         Returns:
             Completed Session object
@@ -80,52 +77,42 @@ class IdealistaScenario(BaseScenario):
         Raises:
             Exception if scenario fails
         """
-        log.info("Starting Idealista scenario (task.md implementation) [TEST MODE: extended delays]")
+        mode = "DEBUG" if self._debug_mode else "PRODUCTION"
+        log.info(f"Starting Idealista scenario in {mode} mode")
 
         try:
             # Initialize browser
             self.browser_service = BrowserService(self.proxy, self.headers)
             await self.browser_service.launch()
 
-            # Step 1: Navigate to homepage
-            if not await self._navigate_to_homepage():
+            # Step 1: Navigate to homepage with screenshots
+            if not await self._execute_action("navigate_to_homepage", self._navigate_to_homepage):
                 raise Exception("Failed to load homepage")
+            await self._wait("BETWEEN_ACTIONS")
 
-            # Step 1.5: Accept cookies if banner appears
-            await self._accept_cookies()
+            # Step 2: Accept cookies with screenshots
+            await self._execute_action("accept_cookies", self._accept_cookies)
+            await self._wait("BETWEEN_ACTIONS")
 
-            # Delay between actions (test mode)
-            log.debug("Test mode: waiting 5 seconds between actions")
-            await asyncio.sleep(5)
-
-            # Step 2: Search for Barcelona (вводим "Barcel" и выбираем первое)
-            if not await self._search_barcelona():
+            # Step 3: Search for Barcelona with screenshots
+            if not await self._execute_action("search_barcelona", self._search_barcelona):
                 raise Exception("Failed to search for Barcelona")
+            await self._wait("BETWEEN_ACTIONS")
 
-            # Delay between actions (test mode)
-            log.debug("Test mode: waiting 5 seconds between actions")
-            await asyncio.sleep(5)
-
-            # Step 3: Click "Ver las X viviendas" button
-            if not await self._click_show_all_link():
+            # Step 4: Click "Ver las X viviendas" with screenshots
+            if not await self._execute_action("click_show_all", self._click_show_all_link):
                 raise Exception("Failed to click show all link")
+            await self._wait("ON_PROPERTY_LIST")
 
-            # Wait 10 seconds on property list page (test mode)
-            log.info("Test mode: waiting 10 seconds on property list page")
-            await asyncio.sleep(10)
-
-            # Step 4: Open first property from list
-            if not await self._open_first_property():
+            # Step 5: Open first property with screenshots
+            if not await self._execute_action("open_first_property", self._open_first_property):
                 raise Exception("Failed to open first property")
+            await self._wait("ON_PROPERTY_PAGE")
 
-            # Wait 10 seconds on property page (test mode)
-            log.info("Test mode: waiting 10 seconds on property page")
-            await asyncio.sleep(10)
-
-            # Step 5: Save cookies and headers to file
+            # Step 6: Save cookies and headers to file
             await self._save_request_data()
 
-            # Step 6: Create session and send to backend
+            # Step 7: Create session and send to backend
             session = await self._create_session()
             await backend_client.send_session(session)
 
@@ -154,9 +141,8 @@ class IdealistaScenario(BaseScenario):
         if not await self.browser_service.navigate(self.base_url):
             return False
 
-        # Test mode: increased wait time
-        log.debug("Test mode: waiting 5 seconds for page to settle")
-        await asyncio.sleep(5)
+        # Wait for page to settle
+        await self._wait("AFTER_NAVIGATION")
 
         # Check for captcha
         if await captcha_detector.detect(self.browser_service.page):
@@ -203,8 +189,7 @@ class IdealistaScenario(BaseScenario):
 
     async def _search_barcelona(self) -> bool:
         """
-        Ввести "Barcel" в поле поиска и выбрать первое из выпадающего списка.
-        Согласно task.md: найти input #campoBus, вписать "Barcel", выбрать первое.
+        Enter "Barcel" in search field and select first option from dropdown.
 
         Returns:
             True if successful, False if captcha detected or search failed
@@ -214,7 +199,7 @@ class IdealistaScenario(BaseScenario):
         try:
             page = self.browser_service.page
 
-            # Найти поле поиска #campoBus
+            # Find search input field
             log.debug(f"Waiting for search input: {SEARCH_INPUT_SELECTOR}")
             search_input = await page.wait_for_selector(SEARCH_INPUT_SELECTOR, timeout=10000)
 
@@ -222,30 +207,26 @@ class IdealistaScenario(BaseScenario):
                 log.error("Search input field not found")
                 return False
 
-            # Кликнуть на поле для активации
+            # Click on field to activate
             await search_input.click()
-            # Test mode: increased delay
-            await asyncio.sleep(1)
+            await asyncio.sleep(0.5)
 
-            # Ввести "Barcel" с задержкой между символами (имитация человека)
+            # Type "Barcel" with delay between characters (simulate human)
             log.debug("Typing 'Barcel' into search field")
-            # Test mode: increased typing delay
-            await search_input.type("Barcel", delay=200)
+            typing_delay = 200 if self._debug_mode else 100
+            await search_input.type("Barcel", delay=typing_delay)
 
-            # Подождать появления выпадающего списка
-            # Test mode: increased wait
-            await asyncio.sleep(2.5)
+            # Wait for typing to complete
+            await self._wait("AFTER_TYPING")
 
-            # Нажать стрелку вниз чтобы выбрать первое из списка, затем Enter
+            # Press arrow down to select first option, then Enter
             log.debug("Selecting first option from dropdown")
             await page.keyboard.press('ArrowDown')
-            # Test mode: increased delay
-            await asyncio.sleep(0.5)
+            await asyncio.sleep(0.3)
             await page.keyboard.press('Enter')
 
-            # Подождать загрузки страницы с результатами
-            # Test mode: increased wait
-            await asyncio.sleep(4)
+            # Wait for page to load
+            await self._wait("AFTER_CLICK")
 
             # Check for captcha
             if await captcha_detector.detect(page):
@@ -261,8 +242,7 @@ class IdealistaScenario(BaseScenario):
 
     async def _click_show_all_link(self) -> bool:
         """
-        Найти и нажать на кнопку "Ver las X viviendas" (#showAllLink).
-        Согласно task.md: найти кнопку #showAllLink, нажать и подождать загрузки списка.
+        Find and click "Ver las X viviendas" button (#showAllLink).
 
         Returns:
             True if successful, False if captcha detected or failed
@@ -272,7 +252,7 @@ class IdealistaScenario(BaseScenario):
         try:
             page = self.browser_service.page
 
-            # Найти кнопку #showAllLink
+            # Find show all link button
             log.debug(f"Waiting for show all link: {SHOW_ALL_LINK_SELECTOR}")
             show_all_link = await page.wait_for_selector(SHOW_ALL_LINK_SELECTOR, timeout=10000)
 
@@ -280,15 +260,14 @@ class IdealistaScenario(BaseScenario):
                 log.error("Show all link button not found")
                 return False
 
-            # Кликнуть на кнопку
+            # Click the button
             log.debug("Clicking show all link")
             await show_all_link.click()
 
-            # Подождать загрузки списка объектов
+            # Wait for property list to load
             log.debug("Waiting for property list to load")
             await page.wait_for_load_state('domcontentloaded')
-            # Test mode: increased wait
-            await asyncio.sleep(4)
+            await self._wait("AFTER_CLICK")
 
             # Check for captcha
             if await captcha_detector.detect(page):
@@ -304,9 +283,8 @@ class IdealistaScenario(BaseScenario):
 
     async def _open_first_property(self) -> bool:
         """
-        Найти и кликнуть на первый объект недвижимости из списка.
-        ВАЖНО: Кликаем именно на ссылку объекта, а не на агента!
-        Согласно task.md: найти первый объект, кликнуть на него.
+        Find and click on first property from list.
+        IMPORTANT: Click on property link, not on agent!
 
         Returns:
             True if successful, False if captcha detected or open failed
@@ -316,11 +294,11 @@ class IdealistaScenario(BaseScenario):
         try:
             page = self.browser_service.page
 
-            # Попробуем несколько селекторов, чтобы найти именно ссылку на объект
+            # Try multiple selectors to find property link
             selectors_to_try = [
-                FIRST_PROPERTY_HREF_PATTERN,  # a[href*="/inmueble/"] - самый надежный
-                FIRST_PROPERTY_TITLE_LINK,     # ссылка в блоке с информацией
-                FIRST_PROPERTY_IMG_LINK,       # ссылка на изображении
+                FIRST_PROPERTY_HREF_PATTERN,  # a[href*="/inmueble/"] - most reliable
+                FIRST_PROPERTY_TITLE_LINK,     # link in info block
+                FIRST_PROPERTY_IMG_LINK,       # link on image
                 FIRST_PROPERTY_LINK_SELECTOR,  # a.item-link
             ]
 
@@ -332,7 +310,7 @@ class IdealistaScenario(BaseScenario):
                 try:
                     first_property = await page.wait_for_selector(selector, timeout=3000)
                     if first_property:
-                        # Проверяем что это действительно ссылка на объект, а не на агента
+                        # Verify it's actually a property link, not an agent
                         href = await first_property.get_attribute('href')
                         if href and '/inmueble/' in href:
                             used_selector = selector
@@ -349,24 +327,24 @@ class IdealistaScenario(BaseScenario):
                 log.error("First property link not found with any selector")
                 return False
 
-            # Получить URL для логов
+            # Get URL for logs
             href = await first_property.get_attribute('href')
             log.info(f"Opening property URL: {href}")
 
-            # Кликнуть на ссылку
+            # Click the link
             await first_property.click()
 
-            # Подождать загрузки страницы объекта
+            # Wait for property page to load
             log.debug("Waiting for property page to load")
             await page.wait_for_load_state('domcontentloaded')
 
-            # Проверяем что мы на странице объекта (URL должен содержать /inmueble/)
+            # Verify we're on property page (URL should contain /inmueble/)
             current_url = page.url
             if '/inmueble/' not in current_url:
                 log.error(f"Opened wrong page (not property page): {current_url}")
                 return False
 
-            # Попытаться дождаться индикатора страницы объекта
+            # Try to wait for property page indicator
             try:
                 await page.wait_for_selector(PROPERTY_PAGE_INDICATOR, timeout=5000)
                 log.debug("Property page indicator found")

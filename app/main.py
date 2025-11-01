@@ -27,12 +27,23 @@ async def lifespan(app: FastAPI):
     log.info("=" * 60)
     log.info("Starting Browser Automation Service")
     log.info("=" * 60)
+    
+    # Mode information
+    mode = "DEBUG" if settings.DEBUG_MODE else "PRODUCTION"
+    log.info(f"MODE: {mode}")
+    log.info(f"  - Debug mode: {settings.DEBUG_MODE}")
+    log.info(f"  - Headless browser: {settings.BROWSER_HEADLESS} (always headless)")
+    log.info(f"  - Screenshots: {'Enabled' if settings.DEBUG_MODE else 'Disabled'}")
+    log.info(f"  - Delays: {'Extended (debug)' if settings.DEBUG_MODE else 'Realistic (prod)'}")
+    log.info(f"  - Log level: {settings.LOG_LEVEL}")
+    log.info("-" * 60)
+    
+    # Configuration
     log.info(f"Max concurrent browsers: {settings.MAX_CONCURRENT_BROWSERS}")
     log.info(f"Page load timeout: {settings.PAGE_LOAD_TIMEOUT}ms")
     log.info(f"Max retries: {settings.MAX_RETRIES}")
     log.info(f"Backend URL: {settings.BACKEND_BASE_URL}")
     log.info(f"Idealista URL: {settings.IDEALISTA_BASE_URL}")
-    log.info(f"Headless mode: {settings.BROWSER_HEADLESS}")
     log.info("=" * 60)
 
     yield

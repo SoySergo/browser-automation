@@ -40,6 +40,9 @@ ENV/
 logs/
 *.log
 
+# Files directory (screenshots, request data, etc.)
+files/
+
 # OS
 .DS_Store
 Thumbs.db
