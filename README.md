@@ -65,13 +65,33 @@ cp .env.example .env
 
 ## Запуск
 
-### Production режим (по умолчанию)
+### Вариант 1: Docker (рекомендуется)
+
+```bash
+# Запустить сервис в контейнере
+docker-compose up -d --build
+
+# Проверить статус
+curl http://localhost:8030/api/v1/health
+
+# Просмотр логов
+docker-compose logs -f
+
+# Остановить
+docker-compose down
+```
+
+Подробная документация: [docs/DOCKER.md](docs/DOCKER.md)
+
+### Вариант 2: Локальный запуск
+
+#### Production режим (по умолчанию)
 ```bash
 # Headless браузер, без скриншотов, реалистичные задержки, минимальное логирование
 uvicorn app.main:app --reload --host 0.0.0.0 --port 8030
 ```
 
-### Debug режим
+#### Debug режим
 ```bash
 # Headless браузер, скриншоты перед/после каждого действия, увеличенные задержки, подробное логирование
 DEBUG_MODE=True uvicorn app.main:app --reload --host 0.0.0.0 --port 8030
@@ -174,6 +194,8 @@ GET /api/v1/health
 | ------------------------- | --------------------- | ------------------------------ |
 | `DEBUG_MODE`              | False                 | Debug режим (скриншоты, подробное логирование) |
 | `MAX_CONCURRENT_BROWSERS` | 4                     | Лимит одновременных браузеров  |
+| `QUEUE_MAX_SIZE`          | 500                   | Максимальный размер очереди задач |
+| `QUEUE_WORKERS`           | 4                     | Количество worker-ов для обработки очереди |
 | `PAGE_LOAD_TIMEOUT`       | 30000                 | Таймаут загрузки страницы (мс) |
 | `MAX_RETRIES`             | 3                     | Количество попыток при ошибках |
 | `BROWSER_HEADLESS`        | True                  | Headless режим (всегда headless) |
@@ -298,12 +320,34 @@ class NewServiceScenario(BaseScenario):
 
 ## Тестирование
 
-```bash
-# Запустить тесты
-pytest
+Все тесты находятся в директории `tests/`:
 
-# С coverage
-pytest --cov=app tests/
+```bash
+# Запустить все тесты
+cd tests
+./run_tests.sh
+
+# Запустить конкретный тест
+./run_tests.sh test_queue_complete.py
+
+# Тест очереди на 1000 запросов (проверка лимита 500 и ошибки 429)
+python test_queue_complete.py
+```
+
+**Основные тесты:**
+- `test_queue_complete.py` - Полное тестирование очереди (FIFO, переполнение на 1000 запросах, обработка ошибок)
+- `test_queue_mock.py` - Тестирование с mock endpoint
+- `test_implementation.py` - Тестирование основной функциональности
+- `test_headers_uniqueness.py` - Проверка уникальности заголовков
+
+**Тестирование Docker:**
+```bash
+# Запустить сервис в Docker
+docker-compose up -d
+
+# Запустить тесты против Docker
+cd tests
+python test_queue_complete.py
 ```
 
 ## MVP Ограничения
